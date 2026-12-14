@@ -1,11 +1,8 @@
 /* ========================
-   Rezept-Seiten Styles
+   Rezeptseiten – Design „Speisekarte“
    ======================== */
 
-.rezept-hero {
-    padding: var(--space-2xl) 0 var(--space-xl);
-    background: linear-gradient(135deg, var(--color-white) 0%, var(--color-cream) 100%);
-}
+.rezept-hero { padding: 3.5rem 0 1rem; }
 
 .rezept-hero-container {
     max-width: var(--container-max);
@@ -14,554 +11,366 @@
 }
 
 .rezept-breadcrumb {
-    font-size: 0.9rem;
-    color: var(--color-dark-soft);
-    margin-bottom: var(--space-md);
+    font: 600 12px/1.4 var(--font-label);
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 1.4rem;
 }
 
-.rezept-breadcrumb a {
-    text-decoration: none;
-    transition: color 0.3s ease;
-}
+.rezept-breadcrumb a { color: var(--brass); }
+.rezept-breadcrumb a:hover { color: var(--chalk); }
 
-.rezept-breadcrumb a:hover {
-    color: var(--color-terracotta);
-}
-
-.rezept-hero h1 {
-    max-width: 800px;
-    margin-bottom: var(--space-md);
-}
+.rezept-hero h1 { max-width: 860px; margin-bottom: 1rem; }
 
 .rezept-lead {
-    font-size: 1.3rem;
+    font-size: 1.25rem;
     line-height: 1.6;
-    color: var(--color-dark-soft);
-    font-style: italic;
-    max-width: 700px;
-    margin-bottom: var(--space-xl);
+    color: var(--chalk-soft);
+    max-width: 720px;
+    margin-bottom: 2rem;
 }
 
+/* Eckdaten als Leiste wie unter einer Speisekarte */
 .rezept-meta-bar {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-lg);
-    padding-top: var(--space-lg);
-    border-top: 2px solid var(--color-sage);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
 }
 
 .meta-item {
-    display: flex;
-    align-items: center;
-    gap: var(--space-xs);
-    font-size: 1rem;
+    flex: 1 1 0;
+    min-width: 130px;
+    padding: 1rem 1.1rem;
+    text-align: center;
+    border-right: 1px solid var(--line);
+    font: 600 12px/1.4 var(--font-label);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--brass);
 }
 
-.meta-icon {
-    font-size: 1.5rem;
+.meta-item:last-child { border-right: 0; }
+
+.meta-icon { display: none; }
+
+.rezept-foto { margin: 2rem 0 0; max-width: none; position: relative; }
+
+.rezept-foto img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    filter: saturate(0.95);
+}
+
+.rezept-foto figcaption {
+    position: absolute;
+    right: 12px;
+    bottom: 10px;
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.7);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
 }
 
 /* ========================
-   Rezept Content Layout
+   Inhalt
    ======================== */
 
-.rezept-content {
-    padding: var(--space-2xl) 0;
-    background-color: var(--color-cream);
-}
+.rezept-content { padding: 3.5rem 0 4rem; }
 
 .rezept-container {
     max-width: var(--container-max);
     margin: 0 auto;
     padding: 0 var(--container-padding);
     display: grid;
-    grid-template-columns: 1fr 350px;
-    gap: var(--space-2xl);
-}
-
-.rezept-main {
-    background-color: var(--color-white);
-    padding: var(--space-xl);
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-sm);
+    grid-template-columns: 1fr 320px;
+    gap: 4rem;
 }
 
 .rezept-section {
-    margin-bottom: var(--space-2xl);
-    padding-bottom: var(--space-2xl);
-    border-bottom: 1px solid rgba(45, 42, 38, 0.1);
+    margin-bottom: 3.5rem;
+    padding-bottom: 3.5rem;
+    border-bottom: 1px solid var(--line);
 }
 
-.rezept-section:last-child {
-    border-bottom: none;
-    padding-bottom: 0;
-    margin-bottom: 0;
+.rezept-section:last-child { border-bottom: none; padding-bottom: 0; margin-bottom: 0; }
+
+.rezept-section h2 { font-size: 2.4rem; margin-bottom: 1.6rem; }
+
+.rezept-section h2::before {
+    content: "◆";
+    color: var(--brass);
+    font-size: 0.9rem;
+    vertical-align: middle;
+    margin-right: 0.8rem;
 }
 
-.rezept-section h2 {
-    font-size: 2.5rem;
-    margin-bottom: var(--space-xl);
-    color: var(--color-dark);
-}
-
-/* ========================
-   Zutaten
-   ======================== */
-
-.zutat-kategorie {
-    margin-bottom: var(--space-xl);
-}
-
-.zutat-kategorie:last-child {
-    margin-bottom: 0;
-}
+/* Zutaten */
+.zutat-kategorie { margin-bottom: 2rem; }
+.zutat-kategorie:last-child { margin-bottom: 0; }
 
 .zutat-kategorie h3 {
-    font-size: 1.4rem;
-    margin-bottom: var(--space-md);
-    color: var(--color-dark);
-    font-weight: 700;
+    font: 600 12px/1.4 var(--font-label);
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: var(--brass);
+    margin-bottom: 0.6rem;
 }
 
-.zutat-kategorie-fleisch h3 {
-    color: var(--color-dark-soft);
-    font-size: 1.2rem;
-    font-weight: 600;
-    font-style: italic;
-}
+.zutat-kategorie-fleisch h3 { color: var(--muted); }
 
-.zutaten-liste {
-    list-style: none;
-}
+.zutaten-liste { list-style: none; }
 
 .zutaten-liste li {
-    padding: var(--space-sm) 0;
+    padding: 0.6rem 0;
     display: flex;
     align-items: baseline;
-    gap: var(--space-md);
-    border-bottom: 1px solid rgba(45, 42, 38, 0.05);
+    gap: 1rem;
+    border-bottom: 1px dashed rgba(239, 233, 220, 0.14);
 }
 
-.zutaten-liste li:last-child {
-    border-bottom: none;
-}
+.zutaten-liste li:last-child { border-bottom: none; }
 
 .zutat-menge {
-    font-weight: 600;
-    color: var(--color-terracotta);
-    min-width: 80px;
+    font-family: var(--font-display);
+    color: var(--brass);
+    min-width: 76px;
     flex-shrink: 0;
 }
 
-.zutat-name {
-    flex: 1;
-    color: var(--color-dark);
-}
+.zutat-name { flex: 1; color: var(--chalk); }
+.zutat-name em { color: var(--muted); font-size: 0.9rem; }
 
-.zutat-name em {
-    color: var(--color-dark-soft);
-    font-size: 0.9rem;
-}
+.zutat-kategorie-fleisch .zutat-menge,
+.zutat-kategorie-fleisch .zutat-name { color: var(--muted); font-style: italic; }
 
-.zutat-kategorie-fleisch .zutat-menge {
-    color: var(--color-dark-soft);
-    font-weight: 400;
-}
-
-.zutat-kategorie-fleisch .zutat-name {
-    color: var(--color-dark-soft);
-}
-
-/* ========================
-   Anleitung
-   ======================== */
-
-.anleitung-liste {
-    list-style: none;
-    counter-reset: step-counter;
-}
+/* Zubereitung */
+.anleitung-liste { list-style: none; counter-reset: schritt; }
 
 .anleitung-liste li {
-    counter-increment: step-counter;
-    margin-bottom: var(--space-xl);
-    padding-left: 80px;
+    counter-increment: schritt;
+    margin-bottom: 2rem;
+    padding-left: 72px;
     position: relative;
 }
 
 .anleitung-liste li::before {
-    content: counter(step-counter);
+    content: counter(schritt, upper-roman);
     position: absolute;
     left: 0;
-    top: 0;
-    width: 50px;
-    height: 50px;
-    background-color: var(--color-terracotta);
-    color: var(--color-white);
+    top: -2px;
+    width: 48px;
+    height: 48px;
+    border: 1px solid var(--brass);
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-family: var(--font-display);
-    font-size: 1.5rem;
-    font-weight: 900;
+    font: italic 400 1.1rem/1 var(--font-display);
+    color: var(--brass);
 }
 
-.anleitung-liste li h4 {
-    font-size: 1.3rem;
-    margin-bottom: var(--space-sm);
-    color: var(--color-dark);
-}
+.anleitung-liste li h4 { font-size: 1.35rem; margin-bottom: 0.4rem; }
+.anleitung-liste li p { color: var(--chalk-soft); line-height: 1.7; margin-bottom: 0; }
 
-.anleitung-liste li p {
-    color: var(--color-dark-soft);
-    line-height: 1.7;
-    margin-bottom: 0;
-}
-
-/* ========================
-   Bissitarisch Tipp
-   ======================== */
-
+/* Tipp */
 .rezept-tipp {
-    background: linear-gradient(135deg, var(--color-sage-light) 0%, var(--color-sage) 100%);
-    padding: var(--space-xl);
-    border-radius: var(--radius-lg);
-    border-left: 4px solid var(--color-terracotta);
+    background: var(--green-2);
+    border: 1px solid rgba(214, 166, 74, 0.45);
+    padding: 2rem 2.2rem;
+    position: relative;
 }
 
 .rezept-tipp h3 {
-    color: var(--color-white);
-    margin-bottom: var(--space-md);
-    font-size: 1.5rem;
+    font: 600 12px/1.4 var(--font-label);
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--brass);
+    margin-bottom: 0.8rem;
 }
 
 .rezept-tipp p {
-    color: rgba(255, 255, 255, 0.95);
-    font-size: 1.05rem;
-    line-height: 1.7;
+    font: italic 1.2rem/1.55 var(--font-display);
+    color: var(--chalk);
     margin-bottom: 0;
 }
 
 /* ========================
-   Sidebar
+   Seitenleiste
    ======================== */
 
-.rezept-sidebar {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-lg);
-}
+.rezept-sidebar { display: flex; flex-direction: column; gap: 2rem; }
 
 .sidebar-card {
-    background-color: var(--color-white);
-    padding: var(--space-lg);
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-sm);
+    border-top: 1px solid var(--brass);
+    padding-top: 1.2rem;
 }
 
 .sidebar-card h3 {
-    font-size: 1.3rem;
-    margin-bottom: var(--space-md);
-    color: var(--color-dark);
+    font: 600 12px/1.4 var(--font-label);
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--brass);
+    margin-bottom: 0.8rem;
 }
 
-/* Nährwerte */
-.naehrwerte {
-    list-style: none;
-}
+.naehrwerte, .variationen, .mehr-rezepte { list-style: none; }
 
 .naehrwerte li {
     display: flex;
     justify-content: space-between;
-    padding: var(--space-sm) 0;
-    border-bottom: 1px solid rgba(45, 42, 38, 0.05);
+    padding: 0.5rem 0;
+    border-bottom: 1px dashed rgba(239, 233, 220, 0.14);
 }
 
-.naehrwerte li:last-child {
-    border-bottom: none;
-}
-
-.naehrwerte li span:first-child {
-    color: var(--color-dark-soft);
-}
-
-.naehrwerte li strong {
-    color: var(--color-dark);
-    font-weight: 600;
-}
+.naehrwerte li:last-child { border-bottom: none; }
+.naehrwerte li span:first-child { color: var(--muted); }
+.naehrwerte li strong { color: var(--chalk); font-weight: 600; }
 
 .naehrwerte-note {
-    margin-top: var(--space-md);
-    padding-top: var(--space-md);
-    border-top: 2px solid var(--color-sage-light);
-    font-size: 0.9rem;
+    margin-top: 0.8rem;
+    font-size: 0.88rem;
     font-style: italic;
-    color: var(--color-dark-soft);
+    color: var(--muted);
     margin-bottom: 0;
 }
 
-/* Variationen */
-.variationen {
-    list-style: none;
-}
-
 .variationen li {
-    padding: var(--space-sm) 0 var(--space-sm) var(--space-lg);
+    padding: 0.5rem 0 0.5rem 1.4rem;
     position: relative;
-    color: var(--color-dark-soft);
+    color: var(--chalk-soft);
     line-height: 1.6;
 }
 
-.variationen li::before {
-    content: '→';
-    position: absolute;
-    left: 0;
-    color: var(--color-terracotta);
-    font-weight: 600;
-}
+.variationen li::before { content: "◆"; position: absolute; left: 0; top: 0.55rem; font-size: 0.6rem; color: var(--brass); }
+.variationen li strong { color: var(--chalk); }
 
-.variationen li strong {
-    color: var(--color-dark);
-    font-weight: 600;
-}
-
-/* Mehr Rezepte */
-.mehr-rezepte {
-    list-style: none;
-}
-
-.mehr-rezepte li {
-    margin-bottom: var(--space-sm);
-}
+.mehr-rezepte li { border-bottom: 1px dashed rgba(239, 233, 220, 0.14); }
+.mehr-rezepte li:last-child { border-bottom: 0; }
 
 .mehr-rezepte li a {
     display: block;
-    padding: var(--space-sm);
-    border-radius: var(--radius-sm);
-    transition: background-color 0.3s ease;
-}
-
-.mehr-rezepte li a:hover {
-    background-color: var(--color-cream);
+    padding: 0.6rem 0;
+    font-family: var(--font-display);
+    font-size: 1.15rem;
 }
 
 /* ========================
-   Responsive Rezept-Seiten
+   Werkzeuge: Portionen, Drucken, Kochmodus
    ======================== */
 
-@media (max-width: 968px) {
-    .rezept-container {
-        grid-template-columns: 1fr;
-    }
-    
-    .rezept-sidebar {
-        order: -1;
-    }
-    
-    .sidebar-card {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-        gap: var(--space-lg);
-    }
-    
-    .sidebar-card h3 {
-        grid-column: 1 / -1;
-    }
-}
-
-@media (max-width: 768px) {
-    .rezept-meta-bar {
-        flex-direction: column;
-        gap: var(--space-sm);
-    }
-    
-    .anleitung-liste li {
-        padding-left: 70px;
-    }
-    
-    .anleitung-liste li::before {
-        width: 45px;
-        height: 45px;
-        font-size: 1.3rem;
-    }
-    
-    .rezept-main {
-        padding: var(--space-lg);
-    }
-    
-    .sidebar-card {
-        grid-template-columns: 1fr;
-    }
-}
-
-@media (max-width: 480px) {
-    .rezept-hero {
-        padding: var(--space-xl) 0 var(--space-lg);
-    }
-    
-    .rezept-lead {
-        font-size: 1.1rem;
-    }
-    
-    .anleitung-liste li {
-        padding-left: 0;
-        padding-top: 60px;
-    }
-    
-    .anleitung-liste li::before {
-        top: 0;
-        left: 50%;
-        transform: translateX(-50%);
-    }
-}
-
-/* Rezeptfoto im Kopfbereich */
-.rezept-foto {
-    margin: var(--space-xl) 0 0;
-    max-width: 900px;
-}
-
-.rezept-foto img {
-    display: block;
-    width: 100%;
-    height: auto;
-    border-radius: 12px;
-}
-
-.rezept-foto figcaption {
-    font-size: 0.8rem;
-    color: var(--color-dark-soft);
-    margin-top: var(--space-xs);
-}
-
-/* Werkzeuge: Portionen, Drucken, Kochmodus */
 .rezept-werkzeuge {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 0.75rem;
-    margin: var(--space-sm) 0 0.5rem;
+    margin: 1rem 0 0.5rem;
 }
 
 .portionen {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
-    padding: 0.35rem 0.6rem;
-    border-radius: 999px;
-    background: var(--color-cream);
+    gap: 0.6rem;
+    padding: 0.3rem 0.5rem;
+    border: 1px solid var(--line);
 }
 
 .portionen-btn {
-    width: 2.2rem;
-    height: 2.2rem;
-    border-radius: 50%;
-    border: none;
-    background: var(--color-terracotta);
-    color: var(--color-white);
-    font-size: 1.2rem;
+    width: 2.1rem;
+    height: 2.1rem;
+    border: 1px solid var(--brass);
+    background: transparent;
+    color: var(--brass);
+    font-size: 1.1rem;
     line-height: 1;
     cursor: pointer;
 }
 
-.portionen-btn:disabled {
-    opacity: 0.35;
-    cursor: default;
-}
+.portionen-btn:hover:not(:disabled) { background: var(--brass); color: var(--green); }
+.portionen-btn:disabled { opacity: 0.3; cursor: default; }
 
 .portionen-zahl {
     min-width: 1.6rem;
     text-align: center;
-    font-weight: 700;
-    font-size: 1.1rem;
+    font: 400 1.25rem var(--font-display);
+    color: var(--chalk);
 }
 
 .werkzeug-btn {
-    font: inherit;
-    font-size: 0.9rem;
-    padding: 0.5rem 1rem;
-    border-radius: 999px;
-    border: 1.5px solid var(--color-sage);
+    font: 600 12px/1 var(--font-label);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--line);
     background: transparent;
-    color: var(--color-dark);
+    color: var(--muted);
     cursor: pointer;
 }
 
-.werkzeug-btn:hover,
-.werkzeug-btn.aktiv {
-    background: var(--color-sage);
-    color: var(--color-white);
-}
+.werkzeug-btn:hover, .werkzeug-btn.aktiv { border-color: var(--brass); color: var(--green); background: var(--brass); }
 
-.abhak-hinweis {
-    font-size: 0.85rem;
-    color: var(--color-dark-soft);
-    margin-bottom: var(--space-sm);
-}
+.abhak-hinweis { font-size: 0.85rem; color: var(--muted); margin-bottom: 1.8rem; }
 
 /* Abhaken */
-.abhakbar {
-    cursor: pointer;
-    transition: opacity 0.2s ease;
-}
-
-.abhakbar:focus-visible {
-    outline: 2px solid var(--color-terracotta);
-    outline-offset: 2px;
-}
+.abhakbar { cursor: pointer; transition: opacity 0.2s ease; }
+.abhakbar:focus-visible { outline: 1px solid var(--brass); outline-offset: 3px; }
 
 .zutaten-liste li.abhakbar::before {
     content: "";
-    flex: 0 0 1.1rem;
-    height: 1.1rem;
-    border: 2px solid var(--color-sage);
-    border-radius: 4px;
+    flex: 0 0 1rem;
+    height: 1rem;
+    border: 1px solid var(--brass);
     align-self: center;
 }
 
-.zutaten-liste li.erledigt::before {
-    background: var(--color-sage);
-    box-shadow: inset 0 0 0 3px var(--color-white);
-}
+.zutaten-liste li.erledigt::before { background: var(--brass); box-shadow: inset 0 0 0 3px var(--green); }
 
-.erledigt {
-    opacity: 0.45;
-}
+.erledigt { opacity: 0.4; }
 
 .zutaten-liste li.erledigt .zutat-name,
-.anleitung-liste li.erledigt p {
-    text-decoration: line-through;
+.anleitung-liste li.erledigt p { text-decoration: line-through; }
+
+/* ========================
+   Handy und Tablet
+   ======================== */
+
+@media (max-width: 968px) {
+    .rezept-container { grid-template-columns: 1fr; gap: 3rem; }
+    .rezept-sidebar { order: 2; }
 }
 
-/* Rezeptfoto ohne Beschriftung */
-.rezept-foto img {
-    aspect-ratio: 3 / 2;
-    object-fit: cover;
+@media (max-width: 600px) {
+    .rezept-hero { padding-top: 2.2rem; }
+    .rezept-lead { font-size: 1.1rem; }
+    .rezept-meta-bar { display: grid; grid-template-columns: 1fr 1fr; }
+    .meta-item { min-width: 0; padding: 0.8rem 0.4rem; letter-spacing: 0.12em; }
+    .meta-item:nth-child(2n) { border-right: 0; }
+    .meta-item:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+    .rezept-foto { margin-left: calc(-1 * var(--container-padding)); margin-right: calc(-1 * var(--container-padding)); }
+    .rezept-foto img { aspect-ratio: 3 / 2; }
+    .rezept-section h2 { font-size: 2rem; }
+    .anleitung-liste li { padding-left: 58px; }
+    .anleitung-liste li::before { width: 40px; height: 40px; font-size: 0.95rem; }
+    .rezept-tipp { padding: 1.5rem 1.3rem; }
 }
 
-/* Drucken: nur das Rezept */
+/* ========================
+   Drucken: hell und nur das Rezept
+   ======================== */
+
 @media print {
-    .nav, .footer, .rezept-sidebar, .rezept-werkzeuge, .abhak-hinweis, .rezept-breadcrumb, .rezept-foto {
-        display: none !important;
-    }
-    body { background: #fff; }
-    .rezept-hero { padding: 0; background: none; }
+    .nav, .footer, .rezept-sidebar, .rezept-werkzeuge, .abhak-hinweis, .rezept-breadcrumb, .rezept-foto { display: none !important; }
+    body, .rezept-hero, .rezept-content { background: #fff !important; color: #000 !important; }
+    h1, h2, h3, h4, p, li, span, strong, .meta-item { color: #000 !important; }
+    .rezept-hero { padding: 0; }
     .rezept-lead { font-size: 1rem; margin-bottom: 1rem; }
     .rezept-container { display: block; }
+    .anleitung-liste li::before { border-color: #000; color: #000 !important; }
+    .rezept-tipp { background: none; border: 1px solid #999; }
     .erledigt { opacity: 1; }
     .erledigt .zutat-name, .erledigt p { text-decoration: none; }
-    .rezept-section, .rezept-tipp { box-shadow: none; break-inside: avoid-page; }
-}
-
-.rezept-lead {
-    font-style: normal;
-}
-
-@media (max-width: 768px) {
-    .rezept-meta-bar {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        flex-direction: unset;
-        gap: 0.75rem;
-    }
+    .rezept-section, .rezept-tipp { break-inside: avoid-page; }
 }

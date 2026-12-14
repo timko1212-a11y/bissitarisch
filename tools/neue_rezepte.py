@@ -145,8 +145,8 @@ for i, r in enumerate(R):
     <meta property="og:title" content="{e(r["name"])} | bissitarisch">
     <meta property="og:image" content="https://bissitarisch.de/images/{r["slug"]}.jpg">
     <link rel="stylesheet" href="fonts/fonts.css">
-    <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="rezept-styles.css">
+    <link rel="stylesheet" href="styles.css?v=2">
+    <link rel="stylesheet" href="rezept-styles.css?v=2">
     <script type="application/ld+json">
 {json.dumps(ld, ensure_ascii=False, indent=2)}
     </script>
@@ -179,7 +179,7 @@ for i, r in enumerate(R):
                 {steps}
             </ol>
         </div>
-        <div class="rezept-tipp"><h3>💡 Bissitarisch Tipp</h3>
+        <div class="rezept-tipp"><h3>Bissitarisch Tipp</h3>
             <p>{e(r["tipp"])}</p>
         </div>
     </div>
@@ -201,5 +201,5 @@ for i, r in enumerate(R):
 # Karten-Schnipsel für Übersicht
 cards = []
 for r in R:
-    cards.append(f'<article class="rezept-card"><div class="rezept-image"><img src="images/{r["slug"]}.jpg" alt="{e(r["name"])}" loading="lazy"><span class="rezept-badge">Neu</span></div><div class="rezept-content"><h3><a href="{r["slug"]}.html">{e(r["name"])}</a></h3><p>{e(r["lead"].split(". ")[0].rstrip(".") + ".")}</p><div class="rezept-meta"><span>🕐 {r["zeit"].replace("Minuten","Min")}</span><span>🥩 {r["frei"]} fleischfrei</span></div></div></article>')
+    cards.append(f'<article class="rezept-card"><div class="rezept-image"><img src="images/{r["slug"]}.jpg" alt="{e(r["name"])}" loading="lazy"><span class="rezept-badge">Neu</span></div><div class="rezept-content"><h3><a href="{r["slug"]}.html">{e(r["name"])}</a></h3><p>{e(r["lead"].split(". ")[0].rstrip(".") + ".")}</p><div class="rezept-meta"><span>{r["zeit"].replace("Minuten","Min")}</span><span>{r["frei"]} fleischfrei</span></div></div></article>')
 (ROOT / "tools" / "karten.html").write_text("\n\n        ".join(cards), encoding="utf-8")

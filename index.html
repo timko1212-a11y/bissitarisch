@@ -25,7 +25,7 @@
     <meta name="google-site-verification" content="1-kCfzG1Rzkow2daWZrPBrvjxfBAX3N4CUcUCrXfDGg" />
     
     <link rel="stylesheet" href="fonts/fonts.css">
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css?v=2">
     
     <!-- Structured Data - Organization -->
     <script type="application/ld+json">
@@ -57,28 +57,36 @@
 
     <!-- Hero Section -->
     <section class="hero">
-        <div class="hero-container">
+        <div class="hero-inner">
+            <img src="images/gulasch.jpg" alt="Gulasch mit viel Gemüse und wenig Fleisch" width="1024" height="688">
+            <span class="bild-hinweis">Bild KI-generiert</span>
             <div class="hero-content">
+                <span class="label">Hausmannskost · wenig Fleisch</span>
                 <h1 class="hero-title">
                     Fleisch?<br>
-                    <span class="hero-title-emphasis">Maximal Sidekick!</span>
+                    <span class="hero-title-emphasis">Maximal Sidekick.</span>
                 </h1>
                 <p class="hero-subtitle">
-                    Bissitarisch kochen: Gemüse ist Batman, Fleisch darf mitlaufen.
+                    Bissitarisch kochen: Gemüse ist Batman, Fleisch darf mitlaufen. Deftig wie im Wirtshaus, nur mit vertauschten Rollen.
                 </p>
-                <a href="#rezepte" class="btn btn-primary">Rezepte ansehen</a>
-            </div>
-            <div class="hero-visual">
-                <figure class="hero-foto"><img src="images/lasagne.jpg" alt="Lasagne mit Linsen-Pilz-Ragù und wenig Wurst" width="1024" height="688"><figcaption>Bild KI-generiert</figcaption></figure>
+                <a href="#rezepte" class="btn">Zur Karte</a>
             </div>
         </div>
     </section>
 
+    <div class="hausregeln">
+        <div class="hausregeln-inner">
+            <div><b>85–95 %</b><span>pflanzlich</span></div>
+            <div><b>≤ 4</b><span>Portionen pro Rezept</span></div>
+            <div><b>18</b><span>Rezepte auf der Karte</span></div>
+        </div>
+    </div>
+
     <!-- Intro Section -->
     <section class="intro">
         <div class="intro-container">
+            <h2><span class="label">Warum bissitarisch?</span>Nicht Verzicht. Degradierung.</h2>
             <div class="intro-content">
-                <h2>Warum bissitarisch?</h2>
                 <div class="intro-text">
                     <p>Fleischkonsum hat ein PR-Problem. Im Szeneviertel sowieso, aber auch der gewöhnliche Otto-Normalkonsument bekommt regelmäßig kalte Füße: Schweinepest, Rinderwahnsinn, Hühnerschwachsinn – die Hiobsbotschaften stapeln sich schneller als die Frikadellen-Pucks im Kühlregal beim Discounter.</p>
                     
@@ -96,14 +104,15 @@
     <section class="rezepte" id="rezepte">
         <div class="rezepte-container">
             <div class="section-header">
-                <h2>Unsere Rezepte</h2>
+                <span class="label">Die Karte</span>
+                <h2>Heute auf dem Herd</h2>
                 <p>Fleisch als Fußnote, Geschmack als Hauptrolle</p>
             </div>
             
             <div class="rezepte-grid">
-                <article class="rezept-card" data-kat="pasta ofen"><div class="rezept-image"><img src="images/lasagne.jpg" alt="Lasagne mit Wurst-Statisten" loading="lazy"><span class="rezept-badge">Neu</span></div><div class="rezept-content"><h3><a href="lasagne.html">Lasagne mit Wurst-Statisten</a></h3><p>Linsen und Pilze spielen die Hauptrolle, die Wurst steht nur als Statistin im Hintergrund.</p><div class="rezept-meta"><span>🕐 90 Min</span><span>🥩 90% fleischfrei</span></div></div></article>
+                <article class="rezept-card" data-kat="pasta ofen"><div class="rezept-image"><img src="images/lasagne.jpg" alt="Lasagne mit Wurst-Statisten" loading="lazy"><span class="rezept-badge">Neu</span></div><div class="rezept-content"><h3><a href="lasagne.html">Lasagne mit Wurst-Statisten</a></h3><p>Linsen und Pilze spielen die Hauptrolle, die Wurst steht nur als Statistin im Hintergrund.</p><div class="rezept-meta"><span>90 Min</span><span>90% fleischfrei</span></div></div></article>
 
-                <article class="rezept-card" data-kat="suppe alpen"><div class="rezept-image"><img src="images/kartoffelsuppe.jpg" alt="Kartoffelsuppe mit Speck-Cameo" loading="lazy"><span class="rezept-badge">Neu</span></div><div class="rezept-content"><h3><a href="kartoffelsuppe.html">Kartoffelsuppe mit Speck-Cameo</a></h3><p>Cremig, deftig, und der Speck hat nur einen kurzen Cameo-Auftritt ganz oben.</p><div class="rezept-meta"><span>🕐 40 Min</span><span>🥩 95% fleischfrei</span></div></div></article>
+                <article class="rezept-card" data-kat="suppe alpen"><div class="rezept-image"><img src="images/kartoffelsuppe.jpg" alt="Kartoffelsuppe mit Speck-Cameo" loading="lazy"><span class="rezept-badge">Neu</span></div><div class="rezept-content"><h3><a href="kartoffelsuppe.html">Kartoffelsuppe mit Speck-Cameo</a></h3><p>Cremig, deftig, und der Speck hat nur einen kurzen Cameo-Auftritt ganz oben.</p><div class="rezept-meta"><span>40 Min</span><span>95% fleischfrei</span></div></div></article>
 
                 <!-- Rezept 1 - Österreich -->
                 <article class="rezept-card" data-kat="suppe alpen">
@@ -114,8 +123,8 @@
                         <h3><a href="gulasch.html">Gulasch non-binär</a></h3>
                         <p>Dieses Gulasch weigert sich, sich zu entscheiden. Nicht Fleisch ODER Gemüse – sondern alles gleichzeitig, fließend, grenzenlos.</p>
                         <div class="rezept-meta">
-                            <span>🕐 50 Min</span>
-                            <span>🥩 88% fleischfrei</span>
+                            <span>50 Min</span>
+                            <span>88% fleischfrei</span>
                         </div>
                     </div>
                 </article>
@@ -129,8 +138,8 @@
                         <h3><a href="chili.html">Chili con minimal Carne</a></h3>
                         <p>Das Hackfleisch versteckt sich zwischen Bohnen, Mais und Tomaten wie ein schüchterner Partygast. Aber hey, es ist da – irgendwo.</p>
                         <div class="rezept-meta">
-                            <span>🕐 30 Min</span>
-                            <span>🥩 90% fleischfrei</span>
+                            <span>30 Min</span>
+                            <span>90% fleischfrei</span>
                         </div>
                     </div>
                 </article>
@@ -144,8 +153,8 @@
                         <h3><a href="priesterwuerger.html">Priesterwürger mit Speck-Nebendarsteller</a></h3>
                         <p>Tiroler Spinatknödel – so gut, dass sich selbst der Klerus daran verschluckt hat. Der Speck? Nur Nebendarsteller.</p>
                         <div class="rezept-meta">
-                            <span>🕐 35 Min</span>
-                            <span>🥩 92% fleischfrei</span>
+                            <span>35 Min</span>
+                            <span>92% fleischfrei</span>
                         </div>
                     </div>
                 </article>
@@ -159,8 +168,8 @@
                         <h3><a href="risotto.html">Risotto mit Pancetta-Alibi</a></h3>
                         <p>Cremiges italienisches Risotto, bei dem der Pancetta nur als Alibi mitmacht. 93% Reis, Parmesan und Weißwein.</p>
                         <div class="rezept-meta">
-                            <span>🕐 35 Min</span>
-                            <span>🥩 93% fleischfrei</span>
+                            <span>35 Min</span>
+                            <span>93% fleischfrei</span>
                         </div>
                     </div>
                 </article>
@@ -174,8 +183,8 @@
                         <h3><a href="pho.html">Pho mit Geister-Rind</a></h3>
                         <p>Vietnamesische Nudelsuppe, bei der das Rindfleisch so dünn geschnitten ist, dass es praktisch unsichtbar wird.</p>
                         <div class="rezept-meta">
-                            <span>🕐 40 Min</span>
-                            <span>🥩 95% fleischfrei</span>
+                            <span>40 Min</span>
+                            <span>95% fleischfrei</span>
                         </div>
                     </div>
                 </article>
@@ -189,15 +198,15 @@
                         <h3><a href="tacos.html">Pulled 'Pork' Jackfruit Tacos</a></h3>
                         <p>Jackfruit täuscht Pulled Pork so gut, dass selbst Texaner zweimal hinschauen. 90% pflanzlich.</p>
                         <div class="rezept-meta">
-                            <span>🕐 35 Min</span>
-                            <span>🥩 90% fleischfrei</span>
+                            <span>35 Min</span>
+                            <span>90% fleischfrei</span>
                         </div>
                     </div>
                 </article>
             </div>
 
             <div class="cta-center">
-                <a href="rezepte.html" class="btn btn-secondary">Alle Rezepte ansehen</a>
+                <a href="rezepte.html" class="btn">Ganze Karte · 18 Rezepte</a>
             </div>
         </div>
     </section>
