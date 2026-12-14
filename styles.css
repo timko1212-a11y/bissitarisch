@@ -819,3 +819,138 @@ strong {
         display: block;
     }
 }
+
+/* ========================
+   Überarbeitung Dezember 2026
+   ======================== */
+
+.hero-container {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-xl);
+}
+
+.hero-foto {
+    margin: 0;
+}
+
+.hero-foto img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+}
+
+.hero-foto figcaption {
+    font-size: 0.75rem;
+    color: var(--color-dark-soft);
+    margin-top: var(--space-xs);
+    text-align: right;
+}
+
+/* Rezeptliste: Suche und Filter */
+.rezept-filter {
+    margin-bottom: var(--space-lg);
+}
+
+#rezept-suche {
+    width: 100%;
+    max-width: 520px;
+    padding: 0.8rem 1.1rem;
+    font: inherit;
+    font-size: 1rem;
+    border: 2px solid var(--color-sage-light);
+    border-radius: var(--radius-md);
+    background: var(--color-white);
+    color: var(--color-dark);
+}
+
+#rezept-suche:focus {
+    outline: none;
+    border-color: var(--color-terracotta);
+}
+
+.filter-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: var(--space-sm);
+}
+
+.chip {
+    font: inherit;
+    font-size: 0.9rem;
+    padding: 0.45rem 1rem;
+    border-radius: 999px;
+    border: 1.5px solid var(--color-sage);
+    background: transparent;
+    color: var(--color-dark);
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.chip:hover {
+    background: var(--color-sage-light);
+}
+
+.chip.aktiv {
+    background: var(--color-dark);
+    border-color: var(--color-dark);
+    color: var(--color-white);
+}
+
+.filter-leer {
+    margin-top: var(--space-md);
+    color: var(--color-dark-soft);
+}
+
+.rezept-card[hidden] {
+    display: none;
+}
+
+/* Ganze Karte klickbar */
+.rezept-card {
+    position: relative;
+}
+
+.rezept-card h3 a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+
+@media (max-width: 768px) {
+    .hero-container {
+        grid-template-columns: 1fr;
+        padding-top: var(--space-lg);
+        padding-bottom: var(--space-xl);
+    }
+}
+
+/* Hero ohne Effekthascherei: sofort sichtbar, nicht kursiv */
+.hero {
+    min-height: auto;
+}
+
+.hero-title-emphasis,
+.section-header p,
+.page-subtitle {
+    font-style: normal;
+}
+
+.hero-title,
+.hero-subtitle,
+.hero-visual {
+    animation: none;
+}
+
+.hero-visual {
+    height: auto;
+}
+
+@media (max-width: 768px) {
+    .hero-visual {
+        height: auto;
+        order: -1;
+    }
+}
