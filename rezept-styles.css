@@ -414,3 +414,22 @@
         transform: translateX(-50%);
     }
 }
+
+/* Rezeptfoto im Kopfbereich */
+.rezept-foto {
+    margin: var(--space-xl) 0 0;
+    max-width: 900px;
+}
+
+.rezept-foto img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+}
+
+.rezept-foto figcaption {
+    font-size: 0.8rem;
+    color: var(--color-dark-soft);
+    margin-top: var(--space-xs);
+}
