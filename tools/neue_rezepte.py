@@ -110,8 +110,8 @@ R = [
   tipp="Rote Linsen zerfallen beim Kochen und binden die Sauce – genau das macht die Füllung so typisch „sloppy“. Reste schmecken am nächsten Tag als Nudelsauce oder auf Ofenkartoffeln.")
 ]
 
-NAV = '<nav class="nav"><div class="nav-container"><a href="index.html" class="logo">bissitarisch</a><div class="nav-links"><a href="rezepte.html">Rezepte</a><a href="ueber.html">Über</a></div></div></nav>'
-FOOT = '<footer class="footer"><div class="footer-container"><div class="footer-content"><div class="footer-brand"><p class="footer-logo">bissitarisch</p><p class="footer-tagline">Fleisch als Gewürz, nicht als Gewohnheit.</p></div><div class="footer-links"><div class="footer-col"><h4>Navigation</h4><ul><li><a href="index.html">Startseite</a></li><li><a href="rezepte.html">Rezepte</a></li><li><a href="ueber.html">Über uns</a></li></ul></div><div class="footer-col"><h4>Rechtliches</h4><ul><li><a href="impressum.html">Impressum</a></li><li><a href="datenschutz.html">Datenschutz</a></li></ul></div></div></div><div class="footer-bottom"><p>&copy; 2026 bissitarisch.de · Alle Rechte vorbehalten</p></div></div></footer>'
+NAV = '<nav class="nav"><div class="nav-container"><a href="/" class="logo">bissitarisch</a><div class="nav-links"><a href="rezepte.html">Rezepte</a><a href="ueber.html">Über</a></div></div></nav>'
+FOOT = '<footer class="footer"><div class="footer-container"><div class="footer-content"><div class="footer-brand"><p class="footer-logo">bissitarisch</p><p class="footer-tagline">Fleisch als Gewürz, nicht als Gewohnheit.</p></div><div class="footer-links"><div class="footer-col"><h4>Navigation</h4><ul><li><a href="/">Startseite</a></li><li><a href="rezepte.html">Rezepte</a></li><li><a href="ueber.html">Über uns</a></li></ul></div><div class="footer-col"><h4>Rechtliches</h4><ul><li><a href="impressum.html">Impressum</a></li><li><a href="datenschutz.html">Datenschutz</a></li></ul></div></div></div><div class="footer-bottom"><p>&copy; 2026 bissitarisch.de · Alle Rechte vorbehalten</p></div></div></footer>'
 e = html.escape
 
 def liste(cat, cls=""):
@@ -154,7 +154,7 @@ for i, r in enumerate(R):
 <body>
     {NAV}
     <section class="rezept-hero"><div class="rezept-hero-container">
-        <div class="rezept-breadcrumb"><a href="index.html">Home</a> → <a href="rezepte.html">Rezepte</a> → {e(r["short"])}</div>
+        <div class="rezept-breadcrumb"><a href="/">Home</a> → <a href="rezepte.html">Rezepte</a> → {e(r["short"])}</div>
         <h1>{e(r["name"])}</h1>
         <p class="rezept-lead">{e(r["lead"])}</p>
         <div class="rezept-meta-bar">
